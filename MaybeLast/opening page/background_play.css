@@ -1,0 +1,261 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#background-start {
+  height: 100vh;
+  width: 100vw;
+
+  background-image: url('./image/תמונת רקע משחק מתוקן.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain; /* מראה את כל התמונה */
+  background-color: black;  /* שוליים שחורים אם יש */
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+#play {
+  position: absolute;
+  top: 55%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  scale: 3.2;
+}
+
+#button-play {
+  position: relative;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 20px;
+  padding: 20px 40px;
+  color: #0ff; /* טורקיז ניאון */
+  background-color: transparent;
+  border: 2px solid #0ff;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 0 20px #0ff, 0 0 40px #0ff inset;
+  transition: transform 0.3s ease;
+}
+
+#button-play::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    #0ff,
+    transparent
+  );
+  animation: neon-border 2s linear infinite;
+  z-index: 1;
+}
+
+#button-play span {
+  position: relative;
+  z-index: 2;
+}
+
+#button-play:hover {
+  transform: scale(1.1);
+}
+
+@keyframes neon-border {
+  0% {
+    transform: rotate(0deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(360deg);
+    opacity: 0.7;
+  }
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+  background-color: #000;
+  color: #0ff;
+  border: 2px solid #0ff;
+  font-family: 'Press Start 2P', cursive;
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  margin: 15% auto;
+  text-align: center;
+  box-shadow: 0 0 20px #0ff;
+  scale: 3.8;
+}
+
+.modal-content input {
+  width: 80%;
+  padding: 10px;
+  margin-top: 15px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  text-align: center;
+}
+
+.modal-content button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  font-family: 'Press Start 2P', cursive;
+  background-color: transparent;
+  color: #0ff;
+  border: 2px solid #0ff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+table {
+  margin: 20px auto;
+  font-family: 'Press Start 2P', cursive;
+  color: #0ff;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+table, th, td {
+  border: 1px solid #0ff;
+  padding: 10px;
+}
+
+.dev-box {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 250px;
+  height: 230px;
+  background: rgba(0, 255, 255, 0.05);
+  border: 2px solid #0ff;
+  border-radius: 12px;
+  color: #0ff;
+  font-family: 'Press Start 2P', cursive;
+  text-align: center;
+  box-shadow: 0 0 10px #0ff;
+  z-index: 9999;
+  overflow: hidden;
+  padding: 10px;
+  user-select: none;
+  scale: 3.5;
+}
+
+/* מיקום משמאל וימין */
+.dev-box.left {
+  left: 600px;
+}
+
+.dev-box.right {
+  right: 600px;
+}
+
+/* כותרת */
+.dev-box h3 {
+  padding:15px ;
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  text-shadow: 0 0 6px #0ff;
+}
+
+/* אזור גלילה אנכית */
+.marquee {
+  height: 110px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* הפסקת הטקסט */
+.marquee p {
+  position: absolute;
+  width: 100%;
+  animation: scrollUp 10s linear infinite;
+  margin: 0;
+  line-height: 1.5em;
+  font-size: 30px;
+  white-space: nowrap;
+}
+
+/* אנימציה של גלילה מעלה */
+@keyframes scrollUp {
+  0% {
+    top: 100%;
+  }
+  100% {
+    top: -100%;
+  }
+}
+ /* חלון מודאלי כללי */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #111;
+      color: #0ff;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 650px;
+      width: 90%;
+      box-shadow: 0 0 20px #0ff;
+    }
+
+    /* גריד להצגת כל השחקנים */
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      justify-items: center;
+      margin: 20px 0;
+    }
+    .player-grid img {
+      width: 90px;
+      height: 90px;
+      cursor: pointer;
+      border: 3px solid transparent;
+      border-radius: 8px;
+      transition: 0.3s;
+      background: #222;
+      box-shadow: 0 0 10px #0ff;
+    }
+    .player-grid img.selected {
+      border-color: #0ff;
+      transform: scale(1.1);
+    }
+
+    /* כפתורים */
+    button {
+      padding: 8px 16px;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      background: #0ff;
+      color: #000;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00cccc;
+    }
